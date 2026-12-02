@@ -1,0 +1,25 @@
+{
+  "initialized": false,
+  "templateVersion": "1.0.0",
+  "projectName": "",
+  "projectDescription": "",
+  "languages": [],
+  "frameworks": [],
+  "formatterConfigured": false,
+  "requiresSecurityAndStrix": null,
+  "hasFrontendUI": null,
+  "enabledCoreTools": [
+    "graphify",
+    "pdf2md-skill",
+    "ponytail",
+    "headroom",
+    "addyosmani-agent-skills",
+    "humanizer",
+    "context7",
+    "graphite",
+    "claude-code-setup",
+    "superpowers",
+    "ecc"
+  ],
+  "enabledOptionalTools": []
+}

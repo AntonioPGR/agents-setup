@@ -1,0 +1,12 @@
+---
+description: Universal project rules, coding style, Graphify-first exploration, and mandatory plan-approve-reread workflow.
+globs: "**/*"
+alwaysApply: true
+---
+
+Read and strictly follow `Agents.md` at the root of this repository:
+1. If `.agents/project-config.json` has `"initialized": false`, run `.agents/ONBOARDING.md` first.
+2. ALWAYS create a plan in `.agents/docs/plans/YYYY-MM-DD-<topic>.md`, ask the user for permission to start, and immediately RE-READ the plan file from disk after approval to catch any user edits before writing code.
+3. ALWAYS read Graphify's `GRAPH_REPORT.md` / `graph.json` before reading raw source code.
+4. NEVER read raw `.pdf` files; convert them via `pdf2md-skill` into `.agents/docs/converted-pdfs/` first.
+5. Enforce all formatting and paradigm rules from `.agents/coding-style.json` (2 spaces, no hard line-length wrap, always semicolons, K&R same-line braces, sorted/grouped imports, strict typing, early returns, minimal comments).

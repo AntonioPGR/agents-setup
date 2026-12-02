@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "profileName": "Antonio's Universal Coding Style",
+  "lastUpdated": "2026-11-29",
+  "formatting": {
+    "indentStyle": "space",
+    "indentSize": 2,
+    "tabWidth": 2,
+    "lineLength": "none",
+    "lineWrapNote": "No hard line-length wrap limit. Rely on IDE soft auto-wrap and avoid artificial line splits. Where a formatter requires a numeric integer, set it to a high value (e.g. 320) so it does not wrap lines prematurely.",
+    "semicolons": "always",
+    "braceStyle": "same-line-kr",
+    "endOfLine": "lf",
+    "insertFinalNewline": true,
+    "trimTrailingWhitespace": true
+  },
+  "imports": {
+    "autoSort": true,
+    "autoGroup": true,
+    "groupOrder": [
+      "standard-library",
+      "third-party",
+      "local-application"
+    ],
+    "blankLinesBetweenGroups": 1
+  },
+  "namingConventions": {
+    "default": {
+      "variables": "camelCase",
+      "functions": "camelCase",
+      "typesAndClasses": "PascalCase",
+      "constants": "UPPER_SNAKE_CASE"
+    },
+    "languageIdiomaticOverrides": {
+      "python": {
+        "variables": "snake_case",
+        "functions": "snake_case",
+        "typesAndClasses": "PascalCase",
+        "constants": "UPPER_SNAKE_CASE"
+      },
+      "rust": {
+        "variables": "snake_case",
+        "functions": "snake_case",
+        "typesAndClasses": "PascalCase",
+        "constants": "UPPER_SNAKE_CASE"
+      }
+    }
+  },
+  "paradigmsAndQuality": {
+    "typing": "strict-everywhere",
+    "immutabilityAndFunctional": {
+      "preferConstAndReadonly": true,
+      "preferPureFunctions": true,
+      "preferDeclarativeTransforms": ["map", "filter", "reduce"]
+    },
+    "controlFlow": {
+      "preferEarlyReturnsAndGuardClauses": true,
+      "avoidDeepNesting": true,
+      "maxRecommendedNestingDepth": 2
+    },
+    "comments": {
+      "policy": "minimal-self-documenting",
+      "explainWhyNotWhat": true,
+      "noRedundantJSDocOrBoilerplateComments": true
+    }
+  },
+  "languageFormatterMappings": {
+    "javascript_typescript": {
+      "recommendedTools": ["biome", "prettier + eslint"],
+      "biome": {
+        "formatter": {
+          "indentStyle": "space",
+          "indentWidth": 2,
+          "lineWidth": 320
+        },
+        "javascript": {
+          "formatter": {
+            "semicolons": "always"
+          }
+        },
+        "organizeImports": {
+          "enabled": true
+        }
+      },
+      "prettier": {
+        "tabWidth": 2,
+        "useTabs": false,
+        "semi": true,
+        "printWidth": 320
+      },
+      "tsconfig": {
+        "strict": true,
+        "noImplicitAny": true,
+        "strictNullChecks": true,
+        "noUncheckedIndexedAccess": true
+      }
+    },
+    "python": {
+      "recommendedTools": ["ruff", "mypy / pyright"],
+      "ruff": {
+        "indent-width": 2,
+        "line-length": 320,
+        "lint.select": ["E", "F", "I", "UP", "B", "SIM", "RET"],
+        "lint.ignore": ["E501"]
+      },
+      "typeChecking": {
+        "strict": true,
+        "disallowUntypedDefs": true
+      }
+    },
+    "rust": {
+      "recommendedTools": ["rustfmt", "clippy"],
+      "rustfmt": {
+        "hard_tabs": false,
+        "tab_spaces": 2,
+        "max_width": 320,
+        "brace_style": "SameLineWhere",
+        "reorder_imports": true,
+        "group_imports": "StdExternalCrate"
+      }
+    },
+    "c_cpp": {
+      "recommendedTools": ["clang-format"],
+      "clangFormat": {
+        "IndentWidth": 2,
+        "UseTab": "Never",
+        "ColumnLimit": 0,
+        "BreakBeforeBraces": "Attach",
+        "SortIncludes": "CaseSensitive"
+      }
+    },
+    "go": {
+      "recommendedTools": ["gofumpt", "goimports", "golangci-lint"],
+      "note": "Use goimports for stdlib -> third-party -> local grouping and strict golangci-lint rules (early returns, type safety)."
+    }
+  }
+}
